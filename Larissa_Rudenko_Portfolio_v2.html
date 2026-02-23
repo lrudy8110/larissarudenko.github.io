@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Larissa Rudenko — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #1a1a1a;
+  --paper: #faf8f5;
+  --warm-cream: #f3efe8;
+  --terracotta: #c4613a;
+  --terracotta-light: #e8916e;
+  --coral: #e07a5f;
+  --teal: #2a8a7a;
+  --teal-deep: #1d6b5e;
+  --teal-light: #72c4b6;
+  --golden: #d4a946;
+  --golden-light: #f0d98a;
+  --lavender: #8b7ec8;
+  --lavender-light: #c4bae6;
+  --sky: #5ba4cf;
+  --sky-light: #a3d0e8;
+  --rose: #d4728c;
+  --muted: #7a7570;
+  --light-muted: #b5b0a8;
+  --card-bg: #ffffff;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Outfit', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--coral); color: white; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,248,245,0.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+nav .nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+nav .logo {
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
+nav .logo span { color: var(--coral); }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul li a {
+  text-decoration: none; color: var(--muted);
+  font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav ul li a:hover { color: var(--terracotta); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 7rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+/* colorful gradient orbs */
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.18;
+  pointer-events: none;
+}
+.hero-orb-1 { width: 500px; height: 500px; top: -10%; right: -5%; background: var(--coral); }
+.hero-orb-2 { width: 400px; height: 400px; bottom: 0; left: -8%; background: var(--teal-light); }
+.hero-orb-3 { width: 300px; height: 300px; top: 30%; right: 25%; background: var(--golden-light); opacity: 0.12; }
+.hero-orb-4 { width: 250px; height: 250px; bottom: 10%; left: 30%; background: var(--lavender-light); opacity: 0.12; }
+
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center;
+}
+.hero-text { }
+.hero-label {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--coral); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.08; letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+}
+.hero h1 .accent-coral { color: var(--coral); font-style: italic; }
+.hero h1 .accent-teal { color: var(--teal); }
+.hero-sub {
+  font-size: 1.15rem; color: var(--muted);
+  max-width: 540px; line-height: 1.7;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+}
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+}
+.hero-tags span {
+  font-family: var(--mono); font-size: 0.72rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 100px;
+  font-weight: 500;
+}
+.tag-coral { background: rgba(224,122,95,0.12); color: var(--coral); }
+.tag-teal { background: rgba(42,138,122,0.1); color: var(--teal); }
+.tag-golden { background: rgba(212,169,70,0.12); color: #b08a2a; }
+.tag-lavender { background: rgba(139,126,200,0.12); color: var(--lavender); }
+.tag-sky { background: rgba(91,164,207,0.12); color: #3a80a8; }
+
+/* Hero right — personal flavor */
+.hero-personal {
+  opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+}
+.personal-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.personal-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--coral), var(--golden), var(--teal), var(--lavender), var(--sky));
+}
+.personal-card h3 {
+  font-family: var(--serif); font-size: 1.2rem;
+  margin-bottom: 1.2rem; color: var(--ink);
+}
+.fun-facts { list-style: none; }
+.fun-facts li {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0;
+  font-size: 0.9rem; color: var(--muted);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.fun-facts li:last-child { border: none; }
+.fun-facts li .emoji {
+  font-size: 1.2rem; width: 28px; text-align: center; flex-shrink: 0;
+}
+.fun-facts li strong { color: var(--ink); font-weight: 600; }
+
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  opacity: 0; animation: fadeUp 0.8s ease 1.2s forwards;
+  text-align: center;
+}
+.hero-scroll .scroll-line {
+  display: block; width: 1.5px; height: 36px;
+  background: linear-gradient(to bottom, var(--coral), var(--teal));
+  margin: 0 auto 0.5rem;
+  animation: scrollPulse 2s ease infinite;
+}
+.hero-scroll p {
+  font-size: 0.68rem; color: var(--light-muted);
+  text-transform: uppercase; letter-spacing: 0.15em;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: var(--mono); font-size: 0.72rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.label-coral { color: var(--coral); }
+.label-teal { color: var(--teal); }
+.label-golden { color: var(--golden); }
+.label-lavender { color: var(--lavender); }
+.label-sky { color: var(--sky); }
+.label-rose { color: var(--rose); }
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.01em; margin-bottom: 1rem; line-height: 1.15;
+}
+.section-desc {
+  font-size: 1.02rem; color: var(--muted);
+  max-width: 580px; margin-bottom: 3rem;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  background: var(--card-bg);
+  position: relative;
+}
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start;
+}
+.about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1rem; }
+.about-text p strong { color: var(--ink); font-weight: 600; }
+
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.stat {
+  padding: 1.3rem;
+  border-radius: 14px;
+  text-align: center;
+}
+.stat-coral { background: rgba(224,122,95,0.08); }
+.stat-teal { background: rgba(42,138,122,0.07); }
+.stat-golden { background: rgba(212,169,70,0.08); }
+.stat-lavender { background: rgba(139,126,200,0.08); }
+.stat-num {
+  font-family: var(--serif); font-size: 2rem;
+  line-height: 1; margin-bottom: 0.25rem;
+}
+.stat-num-coral { color: var(--coral); }
+.stat-num-teal { color: var(--teal); }
+.stat-num-golden { color: #b08a2a; }
+.stat-num-lavender { color: var(--lavender); }
+.stat-label {
+  font-size: 0.78rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+.highlight-item {
+  padding: 1.4rem 1.6rem;
+  background: var(--paper); border-radius: 14px;
+  transition: transform 0.3s ease;
+}
+.highlight-item:hover { transform: translateX(4px); }
+.hl-coral { border-left: 3px solid var(--coral); }
+.hl-teal { border-left: 3px solid var(--teal); }
+.hl-golden { border-left: 3px solid var(--golden); }
+.highlight-item h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.3rem; }
+.highlight-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+/* ===== EXPERIENCE ===== */
+.exp-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 3rem; padding: 2.5rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+.exp-item:hover { background: rgba(255,255,255,0.5); margin: 0 -1rem; padding: 2.5rem 1rem; border-radius: 12px; }
+.exp-date { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); padding-top: 0.3rem; }
+.exp-content h3 { font-family: var(--serif); font-size: 1.45rem; margin-bottom: 0.25rem; }
+.exp-company { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.75rem; }
+.exp-company-coral { color: var(--coral); }
+.exp-company-teal { color: var(--teal); }
+.exp-company-golden { color: #b08a2a; }
+.exp-company-lavender { color: var(--lavender); }
+.exp-company-sky { color: var(--sky); }
+.exp-desc { color: var(--muted); font-size: 0.93rem; margin-bottom: 1rem; max-width: 620px; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.exp-tags span {
+  font-family: var(--mono); font-size: 0.68rem;
+  padding: 0.28rem 0.65rem; border-radius: 4px;
+}
+
+/* ===== PROJECTS ===== */
+.projects { background: var(--card-bg); }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--paper); border-radius: 16px;
+  padding: 2rem; cursor: default;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; opacity: 0; transition: opacity 0.3s;
+}
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.07); }
+.project-card:hover::before { opacity: 1; }
+.pc-coral::before { background: linear-gradient(90deg, var(--coral), var(--golden)); }
+.pc-teal::before { background: linear-gradient(90deg, var(--teal), var(--sky)); }
+.pc-lavender::before { background: linear-gradient(90deg, var(--lavender), var(--rose)); }
+.pc-golden::before { background: linear-gradient(90deg, var(--golden), var(--coral)); }
+
+.project-type {
+  font-family: var(--mono); font-size: 0.68rem;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: 0.7rem;
+}
+.pt-coral { color: var(--coral); }
+.pt-teal { color: var(--teal); }
+.pt-lavender { color: var(--lavender); }
+.pt-golden { color: #b08a2a; }
+
+.project-card h3 {
+  font-family: var(--serif); font-size: 1.3rem;
+  margin-bottom: 0.7rem; line-height: 1.25;
+}
+.project-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.6; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.project-tags span {
+  font-size: 0.68rem; font-family: var(--mono);
+  padding: 0.25rem 0.55rem; border-radius: 4px;
+}
+.ptag-coral { background: rgba(224,122,95,0.1); color: var(--coral); }
+.ptag-teal { background: rgba(42,138,122,0.08); color: var(--teal); }
+.ptag-lavender { background: rgba(139,126,200,0.1); color: var(--lavender); }
+.ptag-golden { background: rgba(212,169,70,0.1); color: #b08a2a; }
+
+.project-highlight {
+  margin-top: 1rem; padding: 0.75rem 1rem;
+  border-radius: 8px; font-size: 0.8rem; font-weight: 500;
+}
+.ph-coral { background: rgba(224,122,95,0.07); color: var(--coral); }
+.ph-teal { background: rgba(42,138,122,0.07); color: var(--teal); }
+
+/* ===== CURRENTLY ===== */
+.currently-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.current-item {
+  padding: 1.8rem; background: var(--card-bg);
+  border-radius: 16px; border: 1px solid rgba(0,0,0,0.04);
+}
+.ci-coral { border-left: 3px solid var(--coral); }
+.ci-teal { border-left: 3px solid var(--teal); }
+.ci-lavender { border-left: 3px solid var(--lavender); }
+.current-status {
+  display: inline-block; font-family: var(--mono); font-size: 0.68rem;
+  padding: 0.22rem 0.6rem; border-radius: 4px; margin-bottom: 0.7rem;
+}
+.cs-coral { background: rgba(224,122,95,0.1); color: var(--coral); }
+.cs-teal { background: rgba(42,138,122,0.08); color: var(--teal); }
+.cs-lavender { background: rgba(139,126,200,0.1); color: var(--lavender); }
+.current-item h4 { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.current-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+/* ===== SKILLS ===== */
+.skills { background: var(--card-bg); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.skill-group {
+  padding: 1.8rem; background: var(--paper);
+  border-radius: 16px;
+}
+.skill-group h4 {
+  font-family: var(--mono); font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 1.1rem; padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.sg-coral h4 { color: var(--coral); }
+.sg-teal h4 { color: var(--teal); }
+.sg-golden h4 { color: #b08a2a; }
+.sg-lavender h4 { color: var(--lavender); }
+
+.skill-group ul { list-style: none; }
+.skill-group ul li {
+  font-size: 0.88rem; color: var(--muted);
+  padding: 0.35rem 0;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.skill-group ul li::before {
+  content: ''; width: 5px; height: 5px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.sg-coral ul li::before { background: var(--coral); }
+.sg-teal ul li::before { background: var(--teal); }
+.sg-golden ul li::before { background: var(--golden); }
+.sg-lavender ul li::before { background: var(--lavender); }
+
+/* ===== BEYOND WORK ===== */
+.beyond {
+  position: relative; overflow: hidden;
+}
+.beyond::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(224,122,95,0.04), rgba(42,138,122,0.04), rgba(139,126,200,0.04));
+  z-index: 0;
+}
+.beyond .section-inner { position: relative; z-index: 1; }
+.passions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.passion-card {
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+.passion-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+.passion-icon {
+  font-size: 2.5rem; margin-bottom: 1rem;
+  display: block;
+}
+.passion-card h4 { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.5rem; }
+.passion-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+/* ===== CONTACT ===== */
+.contact {
+  text-align: center; padding: 7rem 2rem;
+  position: relative; background: var(--card-bg);
+}
+.contact .section-title { margin: 0 auto 1rem; }
+.contact .section-desc { margin: 0 auto 2.5rem; }
+.contact-links {
+  display: flex; justify-content: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+.contact-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 0.88rem; font-weight: 500;
+  transition: all 0.3s ease;
+}
+.cl-coral {
+  background: rgba(224,122,95,0.08); color: var(--coral);
+  border: 1px solid rgba(224,122,95,0.2);
+}
+.cl-coral:hover { background: var(--coral); color: white; transform: translateY(-2px); }
+.cl-teal {
+  background: rgba(42,138,122,0.07); color: var(--teal);
+  border: 1px solid rgba(42,138,122,0.2);
+}
+.cl-teal:hover { background: var(--teal); color: white; transform: translateY(-2px); }
+.cl-lavender {
+  background: rgba(139,126,200,0.08); color: var(--lavender);
+  border: 1px solid rgba(139,126,200,0.2);
+}
+.cl-lavender:hover { background: var(--lavender); color: white; transform: translateY(-2px); }
+.contact-link svg { width: 18px; height: 18px; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; padding: 2rem;
+  font-size: 0.78rem; color: var(--light-muted);
+  border-top: 1px solid rgba(0,0,0,0.04);
+  background: var(--paper);
+}
+footer .color-bar {
+  display: flex; justify-content: center; gap: 4px;
+  margin-bottom: 0.8rem;
+}
+footer .color-bar span {
+  width: 20px; height: 3px; border-radius: 2px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .hero { padding: 5.5rem 1.5rem 3rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  section { padding: 4rem 1.5rem; }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">larissa<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#beyond">Beyond Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-label">Engineer · Product Builder · Explorer</p>
+      <h1>Hi, I'm <span class="accent-coral">Larissa</span><span class="accent-teal">.</span></h1>
+      <p class="hero-sub">
+        <strong>Systems Design Engineering</strong> (Biomedical) student at the University of Waterloo, 
+        building at the intersection of healthcare technology, product strategy, and biomedical innovation.
+      </p>
+      <div class="hero-tags">
+        <span class="tag-coral">Product Management</span>
+        <span class="tag-teal">Healthcare Tech</span>
+        <span class="tag-golden">AI / NLP</span>
+        <span class="tag-lavender">Medical Devices</span>
+        <span class="tag-sky">Quality Systems</span>
+      </div>
+    </div>
+    <div class="hero-personal">
+      <div class="personal-card">
+        <h3>A few things about me</h3>
+        <ul class="fun-facts">
+          <li><span class="emoji">🎵</span>Probably listening to music right now</li>
+          <li><span class="emoji">🌍</span>Visited <strong>15+ countries</strong> and counting</li>
+          <li><span class="emoji">🗣️</span>Fluent in <strong>English, French & Ukrainian</strong> + conversational German</li>
+          <li><span class="emoji">🐾</span>Will absolutely stop to pet your dog</li>
+          <li><span class="emoji">🔬</span>Currently building an <strong>AI pathology tool</strong> from scratch</li>
+          <li><span class="emoji">🎿</span>Former competitive ski racer & swimmer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <p class="section-label label-coral reveal">01 — About</p>
+    <h2 class="section-title reveal">Engineer who thinks in systems,<br>builds in prototypes.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a <strong>SYDE (Biomedical Engineering)</strong> student at the University of Waterloo, 
+          currently working as the <strong>Technical Product Manager</strong> at BioCache Lab Solutions — a 
+          Toronto-based biorepository startup where I'm the sole engineer on a four-person team.
+        </p>
+        <p>
+          That means I wear a lot of hats: designing <strong>AI-powered clinical tools</strong>, coordinating 
+          patent strategy with IP lawyers, running facility capacity analysis for enterprise clients, building 
+          client-facing sales collateral, and managing web infrastructure — sometimes all in the same week.
+        </p>
+        <p>
+          Before BioCache, I worked across <strong>medical physics, quality systems, bioprocessing, and AI</strong> — 
+          each co-op adding a new dimension to how I approach complex problems. I'm happiest when I'm 
+          bridging technical depth with real-world impact, ideally with good music playing in the background.
+        </p>
+        <div class="about-stats">
+          <div class="stat stat-coral">
+            <div class="stat-num stat-num-coral">5</div>
+            <div class="stat-label">Co-op terms</div>
+          </div>
+          <div class="stat stat-teal">
+            <div class="stat-num stat-num-teal">4</div>
+            <div class="stat-label">Languages</div>
+          </div>
+          <div class="stat stat-golden">
+            <div class="stat-num stat-num-golden">3</div>
+            <div class="stat-label">Countries worked in</div>
+          </div>
+          <div class="stat stat-lavender">
+            <div class="stat-num stat-num-lavender">2</div>
+            <div class="stat-label">Azure certifications</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-item hl-coral">
+          <div>
+            <h4>Product Thinking</h4>
+            <p>I don't just build — I ask why we're building it, who it's for, and how it'll be adopted. From patent strategy to pricing, I think about the full lifecycle.</p>
+          </div>
+        </div>
+        <div class="highlight-item hl-teal">
+          <div>
+            <h4>Cross-functional Fluency</h4>
+            <p>I translate between pathologists, lawyers, executives, and engineers. My multilingual instincts extend to navigating different professional worlds.</p>
+          </div>
+        </div>
+        <div class="highlight-item hl-golden">
+          <div>
+            <h4>Healthcare Domain Expertise</h4>
+            <p>Medical physics, quality systems (ISO 13485/14971), digital pathology, clinical data workflows — deep, working knowledge across the healthcare value chain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <p class="section-label label-teal reveal">02 — Experience</p>
+    <h2 class="section-title reveal">Where I've worked.</h2>
+    <p class="section-desc reveal">Five co-op terms across healthcare, AI, quality, and bioprocessing — each one shaping how I approach technical product challenges.</p>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Jan 2026 — Present</div>
+      <div class="exp-content">
+        <h3>Technical Product Manager</h3>
+        <div class="exp-company exp-company-coral">BioCache Lab Solutions · Toronto, ON</div>
+        <p class="exp-desc">Sole engineer at a biorepository startup. Designed an NLP-powered pathology report parsing tool, ran facility optimization for enterprise client onboarding, coordinated patent filings, and built go-to-market materials for hospital partners.</p>
+        <div class="exp-tags"><span class="tag-coral">Python / NLP</span><span class="tag-golden">Product Strategy</span><span class="tag-teal">Patent Coordination</span><span class="tag-lavender">Client Analysis</span></div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">May — Aug 2025</div>
+      <div class="exp-content">
+        <h3>Research Assistant — Industrial Bioprocessing</h3>
+        <div class="exp-company exp-company-teal">TU Braunschweig · Germany</div>
+        <p class="exp-desc">Executed upstream E. coli cultivations, enzyme kinetics assays, and downstream purification. Independently produced analytical reports presented to collaborators at the University of Graz.</p>
+        <div class="exp-tags"><span class="tag-teal">Bioprocess Engineering</span><span class="tag-golden">Spectrophotometry</span><span class="tag-coral">Data Analysis</span></div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Sep — Dec 2024</div>
+      <div class="exp-content">
+        <h3>Quality Systems Specialist</h3>
+        <div class="exp-company exp-company-lavender">Omniscient Neurotechnology · Toronto, ON</div>
+        <p class="exp-desc">Managed end-to-end software release cycles for a Class II medical device. Maintained quality documentation (CAPAs, SOPs) under ISO 13485/14971 and streamlined cross-team workflows.</p>
+        <div class="exp-tags"><span class="tag-lavender">ISO 13485</span><span class="tag-teal">ISO 14971</span><span class="tag-coral">Software Release</span></div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Jan — Apr 2024</div>
+      <div class="exp-content">
+        <h3>Medical Physics Assistant</h3>
+        <div class="exp-company exp-company-golden">London Health Sciences Centre · London, ON</div>
+        <p class="exp-desc">Conducted research on deformable image registration and adaptive radiotherapy phantoms using 3D Slicer and CT imaging. Performed patient and machine QA across clinical equipment.</p>
+        <div class="exp-tags"><span class="tag-golden">3D Slicer</span><span class="tag-teal">CT Imaging</span><span class="tag-lavender">Radiation Therapy QA</span></div>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date">Jun — Aug 2023</div>
+      <div class="exp-content">
+        <h3>AI Project Intern</h3>
+        <div class="exp-company exp-company-sky">Microsoft — Azure & AI Fundamentals · Waterloo, ON</div>
+        <p class="exp-desc">Prototyped an AI-powered healthcare chatbot using Microsoft Azure. Designed the end-to-end pipeline including NLP, model training, and deployment, and built a subscription-based business case.</p>
+        <div class="exp-tags"><span class="tag-sky">Azure AI</span><span class="tag-golden">NLP</span><span class="tag-coral">Business Case</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="projects" id="projects">
+  <div class="section-inner">
+    <p class="section-label label-golden reveal">03 — Projects</p>
+    <h2 class="section-title reveal">Things I've built.</h2>
+    <p class="section-desc reveal">Professional initiatives and academic engineering projects — from AI clinical tools to prosthetic limbs.</p>
+
+    <div class="projects-grid">
+      <div class="project-card pc-coral reveal">
+        <div class="project-type pt-coral">Professional — BioCache</div>
+        <h3>AI Pathology Report Parsing Tool</h3>
+        <p>An NLP system that reads unstructured pathology reports, extracts structured specimen data, and recommends optimal storage strategies — retaining critical slides while flagging non-relevant specimens.</p>
+        <div class="project-tags"><span class="ptag-coral">Python</span><span class="ptag-teal">NLP</span><span class="ptag-coral">Flask</span><span class="ptag-golden">Digital Pathology</span></div>
+        <div class="project-highlight ph-coral">100% accuracy · 100 test cases · 8 cancer types · Patent pending</div>
+      </div>
+
+      <div class="project-card pc-teal reveal">
+        <div class="project-type pt-teal">Professional — BioCache</div>
+        <h3>Facility Capacity & Pricing Optimizer</h3>
+        <p>Built a comprehensive space optimization model to evaluate enterprise client onboarding — modeling cart vs. pallet efficiency, zone allocation, and competitive pricing against industry incumbents.</p>
+        <div class="project-tags"><span class="ptag-teal">Data Analysis</span><span class="ptag-golden">Strategy</span><span class="ptag-coral">Excel Modeling</span></div>
+        <div class="project-highlight ph-teal">148 carts capacity confirmed · $144K/yr projected revenue</div>
+      </div>
+
+      <div class="project-card pc-lavender reveal">
+        <div class="project-type pt-lavender">Academic — Medical Physics</div>
+        <h3>Adaptive RT Phantom & Deformable Image Registration</h3>
+        <p>Developed high-resolution 3D anatomical inserts for adaptive radiation therapy. Segmented 12 structures, validated positional accuracy, and coordinated with QA engineers at Modus Medical Devices.</p>
+        <div class="project-tags"><span class="ptag-lavender">3D Slicer</span><span class="ptag-teal">CT/DICOM</span><span class="ptag-golden">3D Printing</span></div>
+      </div>
+
+      <div class="project-card pc-golden reveal">
+        <div class="project-type pt-golden">Academic — Biomedical Systems Design</div>
+        <h3>Novel Shoulder Replacement Implant</h3>
+        <p>Designed a glenoid component with hybrid 3D-printed lattice fixation and graded porosity for osseointegration. Outlined FDA 510(k) strategy, risk assessment (ISO 14971), and V&V planning.</p>
+        <div class="project-tags"><span class="ptag-golden">Implant Design</span><span class="ptag-lavender">FDA 510(k)</span><span class="ptag-coral">SolidWorks</span></div>
+      </div>
+
+      <div class="project-card pc-teal reveal">
+        <div class="project-type pt-teal">Academic — Digital Systems</div>
+        <h3>IV Drip Monitoring & Regulation System</h3>
+        <p>Microcontroller-based IV drip system with 32-state machine mapping, 7 interrupt-driven events, and real-time adaptation to patient vitals. Custom timer routines for precise concurrent event handling.</p>
+        <div class="project-tags"><span class="ptag-teal">Arduino</span><span class="ptag-coral">C/C++</span><span class="ptag-golden">State Machines</span></div>
+      </div>
+
+      <div class="project-card pc-coral reveal">
+        <div class="project-type pt-coral">Academic — Biomedical Systems Design</div>
+        <h3>Baby Bottle Feeding Assistive Mechanism</h3>
+        <p>EMG-controlled assistive device for caregivers with limited mobility — holds, shakes, and rotates a baby bottle using a planetary gear system and servo motor, built with 3D-printed PLA and Arduino.</p>
+        <div class="project-tags"><span class="ptag-coral">EMG Signals</span><span class="ptag-lavender">Arduino</span><span class="ptag-golden">SolidWorks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURRENTLY ===== -->
+<section class="currently" id="current">
+  <div class="section-inner">
+    <p class="section-label label-lavender reveal">04 — Currently</p>
+    <h2 class="section-title reveal">What I'm working on.</h2>
+    <p class="section-desc reveal">Active initiatives at BioCache and beyond.</p>
+
+    <div class="currently-grid">
+      <div class="current-item ci-coral reveal">
+        <div class="current-status cs-coral">In Progress</div>
+        <h4>Provisional Patent — Intelligent Data Retention</h4>
+        <p>Coordinating with IP counsel to file a USPTO provisional patent for BioCache's AI-powered selective data retention system for pathology specimens.</p>
+      </div>
+      <div class="current-item ci-teal reveal">
+        <div class="current-status cs-teal">In Progress</div>
+        <h4>Quality Management System Build</h4>
+        <p>Building BioCache's QMS from the ground up in SharePoint — migrating 125+ documents, establishing automated approval workflows, and document control.</p>
+      </div>
+      <div class="current-item ci-lavender reveal">
+        <div class="current-status cs-lavender">In Progress</div>
+        <h4>Clinical Web Interface for Report Parser</h4>
+        <p>Developing a pathologist-facing review interface where clinicians can approve, override, or flag AI storage recommendations with full audit trail.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="skills" id="skills">
+  <div class="section-inner">
+    <p class="section-label label-sky reveal">05 — Skills</p>
+    <h2 class="section-title reveal">What I work with.</h2>
+
+    <div class="skills-grid">
+      <div class="skill-group sg-coral reveal">
+        <h4>Product & Software</h4>
+        <ul><li>Python</li><li>NLP / Text Parsing</li><li>Data Analysis</li><li>Git / GitHub</li><li>Microsoft Azure</li><li>Vercel / Webflow</li><li>Flask</li><li>C++ / MATLAB</li></ul>
+      </div>
+      <div class="skill-group sg-teal reveal">
+        <h4>Healthcare & Quality</h4>
+        <ul><li>ISO 13485 / ISO 14971</li><li>Clinical Data Workflows</li><li>Medical Device QMS</li><li>Regulatory Compliance</li><li>Digital Pathology</li><li>FDA 510(k) Strategy</li></ul>
+      </div>
+      <div class="skill-group sg-golden reveal">
+        <h4>Engineering Tools</h4>
+        <ul><li>SolidWorks</li><li>3D Slicer</li><li>ARIA</li><li>Microsoft 365 Admin</li><li>OriginLab</li><li>Arduino</li></ul>
+      </div>
+      <div class="skill-group sg-lavender reveal">
+        <h4>Languages</h4>
+        <ul><li>English — Fluent</li><li>French — Fluent</li><li>Ukrainian — Fluent</li><li>German — Conversational</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEYOND WORK ===== -->
+<section class="beyond" id="beyond">
+  <div class="section-inner">
+    <p class="section-label label-rose reveal">06 — Beyond Work</p>
+    <h2 class="section-title reveal">When I'm not engineering.</h2>
+    <p class="section-desc reveal">The things that keep me curious, grounded, and occasionally sleep-deprived.</p>
+
+    <div class="passions-grid">
+      <div class="passion-card reveal">
+        <span class="passion-icon">🎵</span>
+        <h4>Music</h4>
+        <p>Always have headphones in — whether I'm coding, commuting, or contemplating the meaning of a pathology report. My playlists are chaotic and I'm proud of it.</p>
+      </div>
+      <div class="passion-card reveal">
+        <span class="passion-icon">🌍</span>
+        <h4>Travel</h4>
+        <p>15+ countries and counting. Worked in Germany, studied in Canada, and I chase any excuse to explore new cultures. Every trip teaches me something no classroom can.</p>
+      </div>
+      <div class="passion-card reveal">
+        <span class="passion-icon">🗣️</span>
+        <h4>Languages</h4>
+        <p>Fluent in English, French, and Ukrainian. Working on German. There's something deeply satisfying about understanding people in their own language.</p>
+      </div>
+      <div class="passion-card reveal">
+        <span class="passion-icon">🐾</span>
+        <h4>Animals</h4>
+        <p>I have never once successfully walked past a dog without saying hi. If your office has a pet policy, that's basically a signing bonus for me.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-label label-coral reveal">07 — Let's Connect</p>
+    <h2 class="section-title reveal">I'd love to hear from you.</h2>
+    <p class="section-desc reveal">
+      I'm graduating in 2027 and actively exploring co-op and full-time opportunities in 
+      product management, healthcare technology, and biomedical engineering.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:lrudenko@uwaterloo.ca" class="contact-link cl-coral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        lrudenko@uwaterloo.ca
+      </a>
+      <a href="https://www.linkedin.com/in/larissarudenko" target="_blank" class="contact-link cl-teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:6475738110" class="contact-link cl-lavender">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        647-573-8110
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="color-bar">
+    <span style="background:var(--coral)"></span>
+    <span style="background:var(--golden)"></span>
+    <span style="background:var(--teal)"></span>
+    <span style="background:var(--lavender)"></span>
+    <span style="background:var(--sky)"></span>
+  </div>
+  <p>Built with care by Larissa Rudenko · 2026</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.padding = window.scrollY > 80 ? '0' : '';
+});
+</script>
+</body>
+</html>
